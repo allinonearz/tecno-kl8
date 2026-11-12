@@ -1,0 +1,8 @@
+/unpacked/
+/vendor/tecno/kl8/proprietary/
+*.img
+*.bin
+device_props.txt
+partitions.txt
+kernel_defconfig
+gemini-code-*.sh
