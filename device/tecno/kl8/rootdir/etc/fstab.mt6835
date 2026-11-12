@@ -1,0 +1,6 @@
+# <src>                       <mnt_point>  <type>  <mnt_flags and options>                            <fs_mgr_flags>
+system                        /system      erofs   ro                                                 wait,logical,first_stage_mount=1
+vendor                        /vendor      erofs   ro                                                 wait,logical,first_stage_mount=1
+product                       /product     erofs   ro                                                 wait,logical,first_stage_mount=1
+/dev/block/by-name/metadata   /metadata    ext4    noatime,nosuid,nodev,discard                       wait,formattable,first_stage_mount=1
+/dev/block/by-name/userdata   /data        f2fs    noatime,nosuid,nodev,discard,inline_xattr          wait,check,formattable,quota,latemount

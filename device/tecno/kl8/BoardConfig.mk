@@ -1,0 +1,61 @@
+#
+# Copyright (C) 2026 The Android Open Source Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Architecture
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_ABI2 :=
+TARGET_CPU_VARIANT := cortex-a55
+TARGET_CPU_VARIANT_RUNTIME := cortex-a76
+TARGET_IS_64_BIT := true
+
+# Platform
+TARGET_BOARD_PLATFORM := mt6835
+BOARD_VENDOR := tecno
+
+# Kernel (GKI 5.15)
+BOARD_KERNEL_VERSION := 5.15.148
+BOARD_BOOT_HEADER_VERSION := 4
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
+
+# Prebuilt Kernel, DTB, and DTBO
+TARGET_PREBUILT_KERNEL := device/tecno/kl8/prebuilts/kernel
+BOARD_PREBUILT_DTBIMAGE := device/tecno/kl8/prebuilts/dtb.img
+BOARD_DTBOIMG_FILE_PATH := device/tecno/kl8/prebuilts/dtbo.img
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
+# Partitions & Sizes (from partitions.txt / UFS storage)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
+BOARD_VENDOR_BOOT_PARTITION_SIZE := 67108864
+BOARD_DTBO_PARTITION_SIZE := 8388608
+BOARD_METADATA_PARTITION_SIZE := 16777216
+
+# A/B & Virtual A/B
+AB_OTA_UPDATER := true
+BOARD_USES_VIRTUAL_AB := true
+
+# Dynamic Partitions
+BOARD_BUILD_SUPER_PARTITION_IMAGE := true
+BOARD_SUPER_PARTITION_SIZE := 4294967296
+BOARD_SUPER_PARTITION_GROUPS := mtk_dynamic_partitions
+BOARD_MTK_DYNAMIC_PARTITIONS_SIZE := 4290000000
+BOARD_MTK_DYNAMIC_PARTITION_LIST := system vendor product
+
+# File Systems (EROFS, EXT4, F2FS)
+BOARD_USES_EROFS := true
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+BOARD_EROFS_COMPRESSION_ALGORITHM := lz4
+
+# Recovery
+TARGET_RECOVERY_FSTAB := device/tecno/kl8/rootdir/etc/fstab.mt6835
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+
+# SELinux
+BOARD_SEPOLICY_DIRS += \
+    device/tecno/kl8/sepolicy
